@@ -1,0 +1,11 @@
+{
+  "name": "ProRes 422 HQ mezzanine",
+  "container": "mov",
+  "duration_s": 4.0,
+  "decode": true,
+  "video": {
+    "codec": "prores", "profile": "HQ", "codec_tag": "apch", "pix_fmt": "yuv422p10le", "fps": "25",
+    "color_primaries": "bt709", "color_transfer": "bt709", "color_matrix": "bt709", "color_range": "tv"
+  },
+  "audio": {"codec": "pcm_s24le", "sample_rate": 48000, "channels": 2}
+}

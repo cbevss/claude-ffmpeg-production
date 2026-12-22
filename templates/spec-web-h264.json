@@ -1,0 +1,20 @@
+{
+  "name": "web H.264 720p",
+  "notes": "Edit size, duration and loudness for the job. Remove keys you do not want checked.",
+  "container": "mp4",
+  "duration_s": 4.0,
+  "duration_tolerance_s": 0.05,
+  "av_duration_tolerance_s": 0.05,
+  "max_size_mb": 10,
+  "faststart": true,
+  "decode": true,
+  "video": {
+    "codec": "h264", "profile": "High", "width": 1280, "height": 720, "sar": "1:1", "pix_fmt": "yuv420p",
+    "fps": "25", "constant_frame_rate": true, "max_level": 41,
+    "color_range": "tv", "color_primaries": "bt709", "color_transfer": "bt709", "color_matrix": "bt709"
+  },
+  "audio": {
+    "codec": "aac", "sample_rate": 48000, "channels": 2,
+    "loudness_lufs": -16, "loudness_tolerance_lu": 0.5, "max_true_peak_dbtp": -1.0
+  }
+}

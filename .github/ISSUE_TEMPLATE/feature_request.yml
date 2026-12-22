@@ -1,0 +1,30 @@
+name: Feature request
+description: A technique, workflow, script or example this skill should cover
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The production problem
+      description: What were you trying to make, and where did the skill fall short?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would add
+      description: The guidance, script or example you have in mind.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Primary documentation or references that support the addition.
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: I checked the README's Related skills section and this belongs in this skill rather than a neighbouring one.
+          required: true

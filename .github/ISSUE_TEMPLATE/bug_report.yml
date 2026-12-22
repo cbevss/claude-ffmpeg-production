@@ -1,0 +1,40 @@
+name: Bug report
+description: Wrong guidance, a script that fails, or an example that does not produce the documented result
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: The prompt or command you used, and what Claude or the script did.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: Link the documentation that shows the correct behaviour if the guidance is wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Exact commands, input files and settings. Paste full error output.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: skill-version
+    attributes:
+      label: Skill version
+      description: The version in SKILL.md metadata, or the commit you installed.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, Claude Code version, and the versions of the tools involved (for example Blender, FFmpeg, Node.js, Python).
+    validations:
+      required: true

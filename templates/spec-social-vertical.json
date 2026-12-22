@@ -1,0 +1,18 @@
+{
+  "name": "vertical 1080x1920 social master",
+  "notes": "Technical checks only. Platform duration and file limits come from social-media-advertising.",
+  "container": "mp4",
+  "duration_s": 4.0,
+  "av_duration_tolerance_s": 0.05,
+  "faststart": true,
+  "decode": true,
+  "video": {
+    "codec": "h264", "width": 1080, "height": 1920, "sar": "1:1", "pix_fmt": "yuv420p", "fps": "25",
+    "constant_frame_rate": true, "color_range": "tv",
+    "color_primaries": "bt709", "color_transfer": "bt709", "color_matrix": "bt709"
+  },
+  "audio": {
+    "codec": "aac", "sample_rate": 48000, "channels": 2,
+    "loudness_lufs": -16, "loudness_tolerance_lu": 0.5, "max_true_peak_dbtp": -1.0
+  }
+}

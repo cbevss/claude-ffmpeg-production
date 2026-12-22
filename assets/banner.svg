@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-label="FFmpeg Production: Production FFmpeg: encode, convert, inspect and verify">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0c11"/>
+      <stop offset="1" stop-color="#161b26"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.88" cy="0.12" r="0.75">
+      <stop offset="0" stop-color="#C792EA" stop-opacity="0.32"/>
+      <stop offset="0.55" stop-color="#C792EA" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#C792EA" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#C792EA" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#C792EA" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="320" fill="url(#bg)"/>
+  <rect width="1280" height="320" fill="url(#glow)"/>
+  <g fill="none" stroke="#C792EA" stroke-opacity="0.22" stroke-width="1.5">
+    <circle cx="1128" cy="150" r="86"/>
+    <circle cx="1128" cy="150" r="58"/>
+    <circle cx="1128" cy="150" r="30"/>
+    <path d="M1128 52v28M1128 220v28M1030 150h28M1198 150h28"/>
+  </g>
+  <circle cx="1128" cy="150" r="5" fill="#C792EA"/>
+  <rect x="28" y="296" width="14" height="8" rx="2" fill="#ffffff" opacity="0.07"/><rect x="62" y="296" width="14" height="8" rx="2" fill="#ffffff" opacity="0.07"/><rect x="96" y="296" width="14" height="8" rx="2" fill="#ffffff" opacity="0.07"/><rect x="130" y="296" width="14" height="8" rx="2" fill="#ffffff" opacity="0.07"/><rect x="164" y="296" width="14" height="8" rx="2" fill="#ffffff" opacity="0.07"/><rect x="198" y="296" width="14" height="8" rx="2" fill="#ffffff" opacity="0.07"/><rect x="232" y="296" width="14" height="8" rx="2" fill="#ffffff" opacity="0.07"/><rect x="266" y="296" width="14" height="8" rx="2" fill="#ffffff" opacity="0.07"/><rect x="300" y="296" width="14" height="8" rx="2" fill="#ffffff" opacity="0.07"/><rect x="334" y="296" width="14" height="8" rx="2" fill="#ffffff" opacity="0.07"/><rect x="368" y="296" width="14" height="8" rx="2" fill="#ffffff" opacity="0.07"/><rect x="402" y="296" width="14" height="8" rx="2" fill="#ffffff" opacity="0.07"/><rect x="436" y="296" width="14" height="8" rx="2" fill="#ffffff" opacity="0.07"/><rect x="470" y="296" width="14" height="8" rx="2" fill="#ffffff" opacity="0.07"/><rect x="504" y="296" width="14" height="8" rx="2" fill="#ffffff" opacity="0.07"/><rect x="538" y="296" width="14" height="8" rx="2" fill="#ffffff" opacity="0.07"/><rect x="572" y="296" width="14" height="8" rx="2" fill="#ffffff" opacity="0.07"/><rect x="606" y="296" width="14" height="8" rx="2" fill="#ffffff" opacity="0.07"/><rect x="640" y="296" width="14" height="8" rx="2" fill="#ffffff" opacity="0.07"/><rect x="674" y="296" width="14" height="8" rx="2" fill="#ffffff" opacity="0.07"/><rect x="708" y="296" width="14" height="8" rx="2" fill="#ffffff" opacity="0.07"/><rect x="742" y="296" width="14" height="8" rx="2" fill="#ffffff" opacity="0.07"/><rect x="776" y="296" width="14" height="8" rx="2" fill="#ffffff" opacity="0.07"/><rect x="810" y="296" width="14" height="8" rx="2" fill="#ffffff" opacity="0.07"/><rect x="844" y="296" width="14" height="8" rx="2" fill="#ffffff" opacity="0.07"/><rect x="878" y="296" width="14" height="8" rx="2" fill="#ffffff" opacity="0.07"/><rect x="912" y="296" width="14" height="8" rx="2" fill="#ffffff" opacity="0.07"/><rect x="946" y="296" width="14" height="8" rx="2" fill="#ffffff" opacity="0.07"/><rect x="980" y="296" width="14" height="8" rx="2" fill="#ffffff" opacity="0.07"/><rect x="1014" y="296" width="14" height="8" rx="2" fill="#ffffff" opacity="0.07"/><rect x="1048" y="296" width="14" height="8" rx="2" fill="#ffffff" opacity="0.07"/><rect x="1082" y="296" width="14" height="8" rx="2" fill="#ffffff" opacity="0.07"/><rect x="1116" y="296" width="14" height="8" rx="2" fill="#ffffff" opacity="0.07"/><rect x="1150" y="296" width="14" height="8" rx="2" fill="#ffffff" opacity="0.07"/><rect x="1184" y="296" width="14" height="8" rx="2" fill="#ffffff" opacity="0.07"/><rect x="1218" y="296" width="14" height="8" rx="2" fill="#ffffff" opacity="0.07"/><rect x="1252" y="296" width="14" height="8" rx="2" fill="#ffffff" opacity="0.07"/>
+  <rect x="72" y="70" width="5" height="182" rx="2.5" fill="#C792EA"/>
+  <text x="104" y="96" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="600" letter-spacing="3.2" fill="#8d95a8">CINEMATIC PRODUCTION SKILLS  ·  27 / 61</text>
+  <text x="102" y="170" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="60" font-weight="700" letter-spacing="-0.5" fill="#f5f7fb">FFmpeg Production</text>
+  <text x="104" y="212" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" fill="#b9c0cf">Production FFmpeg: encode, convert, inspect and verify</text>
+  <rect x="104" y="232" width="420" height="1.5" fill="url(#rule)"/>
+  <text x="104" y="258" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="2.6" fill="#C792EA">POST-PRODUCTION  ·  CLAUDE CODE SKILL</text>
+</svg>

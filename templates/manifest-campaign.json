@@ -1,0 +1,11 @@
+{
+  "defaults": {"options": {"loudness": -16, "fps": "25"}},
+  "jobs": [
+    {"id": "web-720p", "preset": "web-h264", "input": "master.mov", "output": "deliver/web-720p.mp4",
+     "options": {"size": "1280x720"}, "verify": "spec-web-h264.json"},
+    {"id": "vertical", "preset": "social-h264", "input": "master.mov", "output": "deliver/vertical.mp4",
+     "options": {"size": "1080x1920", "fit": "pad", "pad-color": "0x0B1020"}, "verify": "spec-social-vertical.json"},
+    {"id": "mezzanine", "preset": "prores-422hq", "input": "master.mov", "output": "deliver/mezzanine.mov",
+     "options": {"loudness": null}, "verify": "spec-prores-mezzanine.json"}
+  ]
+}

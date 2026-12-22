@@ -1,0 +1,12 @@
+{
+  "defaults": {"options": {"loudness": -16}},
+  "jobs": [
+    {"id": "web-720p", "preset": "web-h264", "input": "../out/master.mov", "output": "../out/campaign/web-720p.mp4",
+     "options": {"size": "1280x720"}, "verify": "../../templates/spec-web-h264.json"},
+    {"id": "vertical", "preset": "social-h264", "input": "../out/master.mov", "output": "../out/campaign/vertical.mp4",
+     "options": {"size": "1080x1920", "fit": "pad", "pad-color": "0x0B1020"},
+     "verify": "../../templates/spec-social-vertical.json"},
+    {"id": "mezzanine", "preset": "prores-422hq", "input": "../out/master.mov", "output": "../out/campaign/mezzanine.mov",
+     "options": {"loudness": null}, "verify": "../../templates/spec-prores-mezzanine.json"}
+  ]
+}

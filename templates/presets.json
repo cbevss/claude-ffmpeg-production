@@ -1,0 +1,94 @@
+{
+  "web-h264": {
+    "description": "H.264 High, 8-bit 4:2:0, progressive download MP4 for websites and general playback",
+    "container": "mp4",
+    "video": ["-c:v", "libx264", "-preset", "slow", "-profile:v", "high", "-refs", "4"],
+    "pix_fmt": "yuv420p",
+    "crf": 20,
+    "gop_seconds": 2.0,
+    "rate_control": "x264",
+    "audio": ["-c:a", "aac", "-b:a", "192k", "-ar", "48000"],
+    "max_audio_channels": 2,
+    "mux": ["-movflags", "+faststart"]
+  },
+  "youtube-h264": {
+    "description": "Upload master shaped like YouTube's recommended settings: closed GOP of half the frame rate, 2 B-frames",
+    "container": "mp4",
+    "video": ["-c:v", "libx264", "-preset", "slow", "-profile:v", "high", "-refs", "4", "-bf", "2", "-flags", "+cgop"],
+    "pix_fmt": "yuv420p",
+    "crf": 16,
+    "gop_seconds": 0.5,
+    "rate_control": "x264",
+    "audio": ["-c:a", "aac", "-b:a", "384k", "-ar", "48000"],
+    "max_audio_channels": 2,
+    "mux": ["-movflags", "+faststart"]
+  },
+  "social-h264": {
+    "description": "H.264 for social uploads; give --size for the placement. Platform limits belong to social-media-advertising",
+    "container": "mp4",
+    "video": ["-c:v", "libx264", "-preset", "slow", "-profile:v", "high", "-refs", "4", "-maxrate", "16M", "-bufsize", "24M"],
+    "pix_fmt": "yuv420p",
+    "crf": 18,
+    "gop_seconds": 2.0,
+    "rate_control": "x264",
+    "audio": ["-c:a", "aac", "-b:a", "192k", "-ar", "48000"],
+    "max_audio_channels": 2,
+    "mux": ["-movflags", "+faststart"]
+  },
+  "preview-h264": {
+    "description": "Fast review copy; not for delivery",
+    "container": "mp4",
+    "video": ["-c:v", "libx264", "-preset", "veryfast"],
+    "pix_fmt": "yuv420p",
+    "crf": 26,
+    "gop_seconds": 1.0,
+    "rate_control": "x264",
+    "audio": ["-c:a", "aac", "-b:a", "128k", "-ar", "48000"],
+    "max_audio_channels": 2,
+    "mux": ["-movflags", "+faststart"]
+  },
+  "hevc": {
+    "description": "HEVC Main 10 in MP4, tagged hvc1 for Apple players",
+    "container": "mp4",
+    "video": ["-c:v", "libx265", "-preset", "medium", "-tag:v", "hvc1"],
+    "pix_fmt": "yuv420p10le",
+    "crf": 22,
+    "gop_seconds": 2.0,
+    "rate_control": "x265",
+    "audio": ["-c:a", "aac", "-b:a", "192k", "-ar", "48000"],
+    "max_audio_channels": 6,
+    "mux": ["-movflags", "+faststart"]
+  },
+  "av1": {
+    "description": "AV1 10-bit with SVT-AV1, visual-quality tune",
+    "container": "mp4",
+    "video": ["-c:v", "libsvtav1", "-preset", "6"],
+    "pix_fmt": "yuv420p10le",
+    "crf": 30,
+    "gop_seconds": 2.0,
+    "rate_control": "svtav1",
+    "svtav1_params": "tune=0",
+    "audio": ["-c:a", "aac", "-b:a", "160k", "-ar", "48000"],
+    "max_audio_channels": 6,
+    "mux": ["-movflags", "+faststart"]
+  },
+  "prores-422hq": {
+    "description": "ProRes 422 HQ 10-bit mezzanine with 24-bit PCM",
+    "container": "mov",
+    "video": ["-c:v", "prores_ks", "-profile:v", "hq", "-vendor", "apl0"],
+    "pix_fmt": "yuv422p10le",
+    "rate_control": "none",
+    "audio": ["-c:a", "pcm_s24le", "-ar", "48000"],
+    "mux": []
+  },
+  "prores-4444": {
+    "description": "ProRes 4444 with alpha kept when the source has it, 24-bit PCM",
+    "container": "mov",
+    "video": ["-c:v", "prores_ks", "-profile:v", "4444", "-vendor", "apl0"],
+    "pix_fmt": "yuv444p10le",
+    "alpha_pix_fmt": "yuva444p10le",
+    "rate_control": "none",
+    "audio": ["-c:a", "pcm_s24le", "-ar", "48000"],
+    "mux": []
+  }
+}

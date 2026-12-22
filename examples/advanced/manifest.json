@@ -1,0 +1,13 @@
+{
+  "defaults": {"input": "../out/frames/spot_%04d.png",
+               "options": {"input-fps": "25", "audio": "../out/bed.wav", "loudness": -16}},
+  "jobs": [
+    {"id": "mezzanine", "preset": "prores-422hq", "output": "../out/spot/mezzanine.mov",
+     "options": {"loudness": null}, "verify": "../../templates/spec-prores-mezzanine.json"},
+    {"id": "upload", "preset": "youtube-h264", "output": "../out/spot/upload.mp4", "verify": "spec-upload.json"},
+    {"id": "hevc", "preset": "hevc", "output": "../out/spot/hevc.mp4", "verify": "spec-hevc.json"},
+    {"id": "av1", "preset": "av1", "output": "../out/spot/av1.mp4", "verify": "spec-av1.json"},
+    {"id": "cutdown-2s", "preset": "web-h264", "output": "../out/spot/cutdown-2s.mp4",
+     "options": {"start": 1, "duration": 2}, "verify": "spec-cutdown.json"}
+  ]
+}
