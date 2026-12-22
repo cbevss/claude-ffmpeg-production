@@ -32,6 +32,7 @@
 | Transparent areas show orange or noise (observed) | alpha plane dropped | look at the first frame | premultiply onto black or overlay a background |
 | AAC at 96 kHz (observed) | `loudnorm` dynamic mode output | probe sample rate | `aresample=48000` or `-ar 48000` |
 | Audio four times longer than video (observed) | `-shortest` with filtered streams | stream durations | `apad=whole_dur`, `atrim` |
+| Encode never finishes, no error (observed on FFmpeg 8.0.1) | audio that starts after the picture padded with `apad` in the same run as libx264 | audio `start_time` above 0; the same chain finishes with `-vn` | conform the audio in its own pass, then mux it (what `encode.py` does) |
 | Second audio track missing (observed) | default stream selection | probe | `-map 0` or explicit maps |
 | HEVC tagged `hev1` (observed default) | muxer default | `codec_tag_string` | `-tag:v hvc1` |
 | RGB source gave `High 4:4:4 Predictive` (observed) | no pixel format set | probe | `format=yuv420p` |
@@ -44,7 +45,8 @@
 - Looks different in two players: untagged colour, or one player ignores range or rotation. Tag explicitly
   and judge in the target player.
 - Audio leads or lags: check `start_time` of both streams. A source whose audio starts late must keep that
-  gap; `encode.py` fills it with silence (`aresample=async=1:first_pts=0`).
+  gap; `encode.py` fills it with silence (`aresample=async=1:first_pts=0`) while conforming the audio in a
+  pass of its own, and the picture pass muxes the result.
 - Edit lists: MP4 uses one to hide AAC priming and the B-frame delay. YouTube's upload page asks for files
   without edit lists. Remuxing the upload example with `-c copy -use_editlist 0` (observed, 25 fps, two
   B-frames) left the picture starting at 0.080 s and the audio at 0 with 21 ms of priming, so sound runs about

@@ -24,6 +24,8 @@ import ffutil  # noqa: E402
 import medialib as ml  # noqa: E402
 
 PRESET_FILE = Path(__file__).resolve().parent.parent / "templates" / "presets.json"
+# Stands for the temporary audio file in a planned command; execute() puts the real path in.
+PREPARED_AUDIO = "<conformed-audio.mka>"
 
 
 def load_presets(path: Path = PRESET_FILE) -> dict:
@@ -228,7 +230,6 @@ def plan(args: argparse.Namespace) -> dict:
             if not Path(args.audio).is_file():
                 raise ffutil.ToolError(f"audio file not found: {args.audio}")
             audio_source = args.audio
-            inputs += ["-i", args.audio]
         elif ffutil.audio_stream(info) is not None and not input_args:
             audio_source = args.input
     audio_args: list[str] = []
@@ -259,11 +260,12 @@ def plan(args: argparse.Namespace) -> dict:
         audio_filters.append("aresample=async=1:first_pts=0")
         layout = {1: "mono", 2: "stereo", 6: "5.1"}.get(out_channels)
         conform = [f"aformat=channel_layouts={layout}"] if layout else []
+        # The same section of the source is read for measuring and for conforming.
+        a_trim = ["-t", f"{length:.6f}"]
+        if audio_source == args.input and args.start is not None:
+            a_trim = ["-ss", f"{args.start:g}", *a_trim]
         if args.loudness is not None:
             # Measure exactly what will be encoded: same section, same downmix.
-            a_trim = ["-t", f"{length:.6f}"]
-            if audio_source == args.input and args.start is not None:
-                a_trim = ["-ss", f"{args.start:g}", *a_trim]
             first = [ffmpeg, "-hide_banner", "-nostdin", "-nostats", *a_trim, "-i", audio_source,
                      "-map", "0:a:0", "-af",
                      ",".join([*conform, f"loudnorm=I={args.loudness:g}:TP={args.true_peak:g}:"
@@ -308,19 +310,28 @@ def plan(args: argparse.Namespace) -> dict:
     maps = ["-map", f"0:{video['index']}" if not input_args else "0:v:0"]
     meta = ["-map_metadata", "-1", "-map_chapters", "-1"]
     vf = ["-vf", ",".join(filters)]
+    # The audio is conformed in a pass of its own and muxed from that file. Padding late audio in
+    # the same run as libx264 never finishes on FFmpeg 8.0, and one stream cannot stall the other.
+    audio_prep: list[str] | None = None
+    if audio_source:
+        audio_prep = [*base, *a_trim, "-i", audio_source, "-map", "0:a:0", "-vn", "-sn", "-dn",
+                      "-map_metadata", "-1", "-map_chapters", "-1", "-af", ",".join(audio_filters),
+                      "-c:a", "pcm_f32le"]
+        inputs += ["-i", PREPARED_AUDIO]
     main = [*base, *inputs, *maps]
     if audio_source:
-        main += ["-map", "1:a:0" if args.audio else "0:a:0"]
+        main += ["-map", "1:a:0"]
     main += [*meta, *vf, *video_args]
     if audio_source:
-        main += ["-af", ",".join(audio_filters), *audio_args]
+        main += audio_args
     else:
         main += ["-an"]
     main += preset.get("mux", [])
 
     return {
         "preset": args.preset, "input": args.input, "output": str(output), "passes": passes,
-        "command": main, "first_pass_base": [*base, *input_args, *trim, "-i", args.input, *maps, *vf, *video_args],
+        "command": main, "audio_prep": audio_prep,
+        "first_pass_base": [*base, *input_args, *trim, "-i", args.input, *maps, *vf, *video_args],
         "size": f"{geo.out_w}x{geo.out_h}", "fps": ml.rate_text(effective_rate),
         "loudness": loudness, "notes": notes, "warnings": warnings,
     }
@@ -331,18 +342,23 @@ def execute(job: dict) -> None:
     output.parent.mkdir(parents=True, exist_ok=True)
     partial = output.with_name(f"{output.stem}.partial{output.suffix}")
     command = list(job["command"])
+    prepared = None
     try:
         with tempfile.TemporaryDirectory() as work:
+            if job.get("audio_prep"):
+                audio_file = str(Path(work) / "audio.mka")
+                prepared = ffutil.run([*job["audio_prep"], audio_file])
+                command = [audio_file if part == PREPARED_AUDIO else part for part in command]
             if job["passes"] == 2:
                 log = str(Path(work) / "pass")
                 ffutil.run([*job["first_pass_base"], "-pass", "1", "-passlogfile", log, "-an", "-f", "null", "-"])
                 command += ["-pass", "2", "-passlogfile", log]
-            done = ffutil.run([*command, str(partial)])
+            ffutil.run([*command, str(partial)])
         os.replace(partial, output)
     finally:
         partial.unlink(missing_ok=True)
-    if job["loudness"] and job["loudness"]["mode"] in ("linear", "dynamic"):
-        applied = ffutil.last_json_object(done.stderr)
+    if prepared and job["loudness"] and job["loudness"]["mode"] in ("linear", "dynamic"):
+        applied = ffutil.last_json_object(prepared.stderr)
         job["loudness"]["applied"] = applied
         if job["loudness"]["mode"] == "linear" and applied.get("normalization_type") != "linear":
             job["warnings"].append("loudnorm reported dynamic processing although a linear gain was planned")
@@ -366,6 +382,9 @@ def main(argv: list[str] | None = None) -> int:
         if args.dry_run:
             if job["passes"] == 2:
                 print("# two-pass: a first analysis pass with -pass 1 -an -f null precedes this command")
+            if job["audio_prep"]:
+                print("# the audio is conformed first, into a temporary file that the next command reads")
+                print(shlex.join([*job["audio_prep"], PREPARED_AUDIO]))
             print(shlex.join([*job["command"], job["output"]]))
         else:
             execute(job)
@@ -375,6 +394,8 @@ def main(argv: list[str] | None = None) -> int:
             args.report.parent.mkdir(parents=True, exist_ok=True)
             public = {k: v for k, v in job.items() if k != "first_pass_base"}
             public["command"] = ["ffmpeg", *job["command"][1:], job["output"]]
+            if job["audio_prep"]:
+                public["audio_prep"] = ["ffmpeg", *job["audio_prep"][1:], PREPARED_AUDIO]
             args.report.write_text(json.dumps(public, indent=2) + "\n", encoding="utf-8")
         if not args.dry_run:
             print(f"wrote {job['output']} ({job['size']} at {job['fps']} fps)")

@@ -239,6 +239,15 @@ def test_late_audio_stays_in_sync(tmp_path):
     assert abs(first - 1.0) < 0.03
 
 
+def test_audio_is_conformed_in_its_own_pass(sources, tmp_path, capsys):
+    """Padding late audio beside libx264 never finished on FFmpeg 8.0: the picture pass only muxes."""
+    assert run_encode("--preset", "preview-h264", "--input", str(sources["master"]), "--output",
+                      str(tmp_path / "o.mp4"), "--dry-run") == 0
+    audio_pass, picture_pass = capsys.readouterr().out.strip().splitlines()[-2:]
+    assert "apad=whole_dur" in audio_pass and "-vn" in audio_pass.split()
+    assert "-af" not in picture_pass.split() and encode.PREPARED_AUDIO in picture_pass
+
+
 def test_interlaced_source_needs_a_decision(tmp_path, capsys):
     src = tmp_path / "i.mp4"
     ff("-f", "lavfi", "-i", "testsrc2=s=720x576:r=50:d=1", "-vf", "interlace,format=yuv420p", "-c:v", "libx264",

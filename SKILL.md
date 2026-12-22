@@ -67,8 +67,8 @@ loudness and damage. Then ask only what the file cannot tell you:
 5. **Use `-xerror` for delivery encodes and decode checks.** A truncated MP4 can decode with exit 0.
 6. **State the frame rate**: `-framerate` before `-i` for sequences, `fps=` filter for conversion. Keep NTSC
    rates exact (`30000/1001`, never `29.97` in arithmetic).
-7. **Cut and pad audio to the picture length** (`apad=whole_dur=D,atrim=duration=D`). `-shortest` can overrun
-   by seconds when audio and video pass through separate filter chains.
+7. **Cut and pad audio to the picture length** (`apad=whole_dur=D,atrim=duration=D`) in an audio-only pass,
+   then mux that file. `-shortest` can overrun by seconds, and padding late audio beside libx264 hung on 8.0.
 8. **After `loudnorm`, resample to 48 kHz.** Its dynamic mode outputs 192 kHz.
 9. **Measure loudness in one pass, apply in a second**, and refuse silent fallback to dynamic mode. Whether a
    mix should be limited is a mastering decision.

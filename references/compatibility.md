@@ -11,14 +11,17 @@ prores_ks, libvmaf, zimg); Python 3.13.
 |---|---|
 | All six scripts, all presets, the three example tiers, previews | Tested, FFmpeg 9.1, Windows 11 |
 | HDR to SDR chain, loudnorm, concat, copy trim, rotation, bitstream relabel | Tested, FFmpeg 9.1 |
-| Linux and macOS | Documented, not tested: scripts use only the standard library and pathlib |
-| FFmpeg older than 9.1 | Documented, not tested (see below) |
+| Test suite on Ubuntu 26.04 with the distribution's FFmpeg 8.0.1 (GitHub Actions) | Tested |
+| Examples and previews on Linux; macOS | Documented, not tested: scripts use only the standard library and pathlib |
+| FFmpeg older than 8.0 | Documented, not tested (see below) |
 | Hardware encoders (NVENC, QSV, AMF, VideoToolbox) | Documented, not tested |
 | Playback in browsers, phones, televisions, hosting and ad platforms | Documented, not tested |
 | Apple players requiring `hvc1` | Documented, not tested (Apple HLS specification asks for `hvc1`) |
 
-The CI workflow installs the Ubuntu distribution's FFmpeg, which is older than 9.1. Tests are written to run
-there, but that run has not been observed; treat it as not tested until the badge shows it.
+The CI workflow installs the Ubuntu distribution's FFmpeg (8.0.1 on the Ubuntu 26.04 runner) and runs the
+whole test suite against it. That run found one difference from 9.1: padding audio that starts after the
+picture in the same command as a libx264 encode never finished on 8.0.1, while the same audio chain alone did.
+`encode.py` therefore conforms the audio in a pass of its own and muxes the result, on every version.
 
 ## Version-sensitive behaviour
 

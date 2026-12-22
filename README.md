@@ -112,7 +112,8 @@ Flat graphics are easy to encode; footage with grain or texture needs far higher
 | Item | Status |
 |---|---|
 | Scripts, presets, examples and previews on Windows 11, FFmpeg 9.1, Python 3.13 | Tested |
-| Linux, macOS, older FFmpeg | Documented, not tested |
+| Test suite on Ubuntu 26.04, FFmpeg 8.0.1, Python 3.13 (CI) | Tested |
+| macOS, FFmpeg older than 8.0 | Documented, not tested |
 | Hardware encoders | Documented, not tested |
 | Playback on devices, browsers and platforms | Documented, not tested |
 
@@ -160,8 +161,8 @@ tags, a pure green pixel surviving RGB conversion, alpha flattening, gap refusal
 pass and fail, batch resume, late audio staying in sync, deinterlacing and frame-aligned metrics. They skip when FFmpeg is absent. CI runs the validator
 and the tests on Ubuntu with the distribution's FFmpeg.
 
-Local run on Windows 11 with Python 3.13 and FFmpeg 9.1: 55 passed, 0 failed, 0 skipped. Not tested: the CI
-environment's older FFmpeg, Linux, macOS, hardware encoders and playback on real devices.
+Local run on Windows 11 with Python 3.13 and FFmpeg 9.1: 56 passed, 0 failed, 0 skipped. The same suite runs
+in CI on Ubuntu with FFmpeg 8.0.1. Not tested: macOS, hardware encoders and playback on real devices.
 
 ## Troubleshooting
 
